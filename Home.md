@@ -40,10 +40,12 @@ sudo mv sources.list /etc/apt/ && \
 sudo apt-get update
 ```
 
+## Using dotfiles repo
+
 ### Git
 ```
 cd && sudo apt-get install -y git && \
 git clone https://github.com/bolaum/dotfiles.git dotfiles && \
-cp -a dotfiles/* . && \
+cd dotfiles/ && \
 ./install_base.sh
 ```
