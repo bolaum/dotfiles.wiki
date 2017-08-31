@@ -50,8 +50,19 @@ cd && sudo apt-get install -y git && \
 git clone https://github.com/bolaum/dotfiles.git dotfiles && \
 cd dotfiles/ && \
 ./install_base.sh && \
-cd && source ~/.bashrc
+cd && mv dotfiles/ github/ && \
+source ~/.bashrc
 ```
+
+Default directories are:
+
+| Directory     | Description   |
+| ------------- | ------------- |
+| bin/          | Scripts and random binaries. Added to PATH in .bashrc |
+| downloads/    | Downloads =D |
+| github/       | Projects clone from github with no write permission |
+| projs/        | Projects |
+| tmp/          | Local temp |
 
 ## Manual config
 
