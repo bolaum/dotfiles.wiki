@@ -49,5 +49,6 @@ sudo apt-get update
 cd && sudo apt-get install -y git && \
 git clone https://github.com/bolaum/dotfiles.git dotfiles && \
 cd dotfiles/ && \
-./install_base.sh
+./install_base.sh && \
+source ~/.bashrc
 ```
