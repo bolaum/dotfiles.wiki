@@ -50,5 +50,35 @@ cd && sudo apt-get install -y git && \
 git clone https://github.com/bolaum/dotfiles.git dotfiles && \
 cd dotfiles/ && \
 ./install_base.sh && \
-source ~/.bashrc
+cd && source ~/.bashrc
 ```
+
+## Manual config
+
+Install nerd fonts in tmp/ to terminal emulator.
+
+Add ssh key to github
+```
+ssh-keygen && \
+cat ~/.ssh/id_rsa.pub
+```
+
+### Samba
+
+```
+smbpasswd
+```
+
+Add the following to '/etc/samba/smb.conf' to share home via samba
+
+```
+[vmhome]
+    path = /home/bolaum
+    valid users = bolaum
+    read only = no
+    create mask = 664
+    directory mask = 2755
+    map archive = no
+```
+        - restart samba:
+                $ sudo service smbd restart
