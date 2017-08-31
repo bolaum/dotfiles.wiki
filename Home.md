@@ -4,28 +4,46 @@
 
 ```
 sudo apt-get install net-tools openssh-server
-ifconfig
 ```
 * Navigate to http://192.168.1.1 -> DHCP -> DHCP Clients List
 * Get VM MAC from list (hostname should be listed)
 * Add the desired IP to DHCP -> DHCP Clients List (192.168.1.[200-255])
 * System Tools -> Reboot -> Reboot
+
 ```
 sudo service networking restart
 ```
 
-### Setup mirror
-```
-sudo apt-get install python-pip
-pip install apt-select
+Add VM to .ssh/config. Example:
 
 ```
+host vm
+hostname 192.168.1.200
+user bolaum
+StrictHostKeyChecking no
+ForwardX11 yes
+```
+
+SSH to VM, then:
+```
+echo "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDIEqL7qylKTS7vUGK9s0xZcCN28qrZXwYELWX5+2CIE/SFUn9x2gbGlaMW6fLASGrq8TblgfDSkqaDct0w8FgYkXCwGURH1c89v7jfJ4Hg8NiFCd2ghc1pLSH+aoCm6lbcpHsKiSTKTb4Lne+eXaJi1W6LDYzBX1o3Ss8kLtpmhDB4ben37vEsxQiDq8vHaGmcmjjisCOsFYSUHuBnEYlFg6erDxgvXAHG+OjeOWueIVfAEHND3o8ARGtRuJ0ufi+imjKzzGnFhsu1KnkIpNa9TLswWCOCWNugQcXfQEW+Rz7NYuN19DqQwmN/MrvWWER/uAN8Vr9MJGKe6rPVz2vFHntY5CxMKcdEPT/3dlLTtFrLKE3xImmtlIZUOnWWFYmTAzwWePy0vqusbfUNo88SFORENk6VY1DsiC8fVn0eXBmqpCdXO5fJ9MjBSXkgqE9PLw6Rosos1KdyYEM6F+P4xasmwI1HG/0Z69FbSptFHWLaFpE4VFWMZIVUGB/SSCbTULlmfjOPsRsm/7D3095ESgjk7l4LkNpI9E3SancTsWPGj8OD9o2uYjR5k0FvObzuVM4Sq9H1V5mSkOGhWWIBV9fV2AbblSTUAGPAbokEfY8YVLoFxojrfsMRhmq5xT1PuksrQt68m3SBclY+bINUz8MV8Sw7yoPlXy4QzWDcbQ== bolaum@gmail.com" >> .ssh/authorized_keys
+```
+
+### Setup fastest mirror
+
+```
+sudo apt-get install -y python-pip && \
+pip install apt-select && \
+apt-select --country BR && \
+sudo cp /etc/apt/sources.list /etc/apt/sources.list.backup && \
+sudo mv sources.list /etc/apt/ && \
+sudo apt-get update
+```
+
 ### Git
 ```
-sudo apt-get install git
-cd 
-git init
-git remote add origin your-git-url
-git fetch
-git reset --mixed origin/master
+cd && sudo apt-get install -y git && \
+git clone https://github.com/bolaum/dotfiles.git dotfiles && \
+cp -a dotfiles/* . && \
+./install_base.sh
 ```
