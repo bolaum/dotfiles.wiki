@@ -66,7 +66,7 @@ cat ~/.ssh/id_rsa.pub
 ### Samba
 
 ```
-smbpasswd
+sudo smbpasswd -a bolaum
 ```
 
 Add the following to `/etc/samba/smb.conf` to share home via samba:
