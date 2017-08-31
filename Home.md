@@ -69,7 +69,7 @@ cat ~/.ssh/id_rsa.pub
 smbpasswd
 ```
 
-Add the following to '/etc/samba/smb.conf' to share home via samba
+Add the following to `/etc/samba/smb.conf` to share home via samba:
 
 ```
 [vmhome]
