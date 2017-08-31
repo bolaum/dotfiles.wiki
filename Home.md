@@ -80,5 +80,9 @@ Add the following to '/etc/samba/smb.conf' to share home via samba
     directory mask = 2755
     map archive = no
 ```
-        - restart samba:
-                $ sudo service smbd restart
+
+Restart samba:
+
+```
+sudo service smbd restart
+```
