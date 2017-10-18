@@ -66,7 +66,7 @@ Default directories are:
 
 ## Manual config
 
-Install nerd fonts in tmp/ to terminal emulator.
+Install nerd fonts in `tmp/` to terminal emulator.
 
 Add ssh key to github
 ```
