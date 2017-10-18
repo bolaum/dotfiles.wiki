@@ -33,6 +33,8 @@ echo "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDIEqL7qylKTS7vUGK9s0xZcCN28qrZXwYELW
 
 ### Setup fastest mirror
 
+**It's better to do this step by step.**
+
 ```
 sudo apt-get install -y python-pip && \
 pip install apt-select && \
