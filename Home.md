@@ -7,7 +7,7 @@ sudo apt-get install net-tools openssh-server
 ```
 * Navigate to http://192.168.1.1 -> DHCP -> DHCP Clients List
 * Get VM MAC from list (hostname should be listed)
-* Add the desired IP to DHCP -> DHCP Clients List (192.168.1.[200-255])
+* Add the desired IP to DHCP -> Address Reservation (192.168.1.[200-255])
 * System Tools -> Reboot -> Reboot
 
 ```
