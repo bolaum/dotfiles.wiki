@@ -36,7 +36,7 @@ echo "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDIEqL7qylKTS7vUGK9s0xZcCN28qrZXwYELW
 ```
 sudo apt-get install -y python-pip && \
 pip install apt-select && \
-apt-select --country BR && \
+$HOME/.local/bin/apt-select --country BR && \
 sudo cp /etc/apt/sources.list /etc/apt/sources.list.backup && \
 sudo mv sources.list /etc/apt/ && \
 sudo apt-get update
